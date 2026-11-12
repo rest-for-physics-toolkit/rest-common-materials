@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Unless otherwise specified, conditions are T=25C, P=1bar -->
+
+<materials>
+    
+   <!-- Quenchers -->
+   <material name="TMAGas" state="gas">
+      <D unit="kg/m3" value="6.70" />
+      <fraction n="0.6095775385572637" ref="C" />
+      <fraction n="0.1534682886203227" ref="H" />
+      <fraction n="0.2369541728224135" ref="N" />
+   </material>
+   <material name="IsobutaneGas" state="gas">
+      <D unit="kg/m3" value="2.38467" />
+      <fraction n="0.8265819278538703" ref="C" />
+      <fraction n="0.1734180721461297" ref="H" />
+   </material>
+
+   <!-- Target gases -->
+   <material name="HeliumGas" state="gas">
+      <D unit="kg/m3" value="0.125" />
+      <fraction n="1" ref="He" />
+   </material>
+   <material name="XenonGas" state="gas">
+      <D unit="kg/m3" value="5.894" />
+      <fraction n="1" ref="Xe" />
+   </material>
+   <material name="ArgonGas" state="gas">
+      <D unit="kg/m3" value="1.63897" />
+      <fraction n="1" ref="Ar" />
+   </material>
+    <material name="Xenon50Neon50Gas" state="gas">
+       <D unit="kg/m3" value="3.0553"/>
+       <fraction n="0.8667868153341387" ref="Xe"/>
+       <fraction n="0.1332131846658613" ref="Ne"/>
+    </material>
+
+    <!-- Mixtures -->
+   <material name="Argon1%Isobutane1bar" state="gas">
+      <D unit="kg/m3" value="1.61882" />
+      <T unit="K" value="298.15" />
+      <fraction n="0.9855" ref="ArgonGas" />
+      <fraction n="0.0145" ref="IsobutaneGas" />
+   </material>
+   <material name="Argon2%Isobutane1bar" state="gas">
+      <D unit="kg/m3" value="1.62615" />
+      <T unit="K" value="298.15" />
+      <fraction n="0.9711" ref="ArgonGas" />
+      <fraction n="0.0289" ref="IsobutaneGas" />
+   </material>
+   <material name="Argon3%Isobutane1bar" state="gas">
+      <D unit="kg/m3" value="1.63348" />
+      <T unit="K" value="298.15" />
+      <fraction n="0.9569" ref="ArgonGas" />
+      <fraction n="0.0431" ref="IsobutaneGas" />
+   </material>
+   <material name="Argon4%Isobutane1bar" state="gas">
+      <D unit="kg/m3" value="1.64081" />
+      <T unit="K" value="298.15" />
+      <fraction n="0.9428" ref="ArgonGas" />
+      <fraction n="0.0572" ref="IsobutaneGas" />
+   </material>
+   <material name="Argon5%Isobutane1bar" state="gas">
+      <D unit="kg/m3" value="1.64814" />
+      <T unit="K" value="298.15" />
+      <fraction n="0.9288" ref="ArgonGas" />
+      <fraction n="0.0712" ref="IsobutaneGas" />
+   </material>
+   <material name="Argon10%Isobutane1bar" state="gas">
+      <D unit="kg/m3" value="1.6848" />
+      <T unit="K" value="298.15" />
+      <fraction n="0.8608" ref="ArgonGas" />
+      <fraction n="0.1392" ref="IsobutaneGas" />
+   </material>
+
+   <material name="XenonNeon1%Isobutane1bar" state="gas">
+      <D unit="kg/m3" value="3.04819" />
+      <T unit="K" value="298.15" />
+      <fraction n="0.99230795006" ref="Xenon50Neon50Gas" />
+      <fraction n="0.00769204994" ref="IsobutaneGas" />
+   </material>
+
+   <material name="XenonNeon2.3%Isobutane1bar" state="gas">
+      <D unit="kg/m3" value="3.03895" />
+      <T unit="K" value="298.15" />
+      <fraction n="0.98225450491" ref="Xenon50Neon50Gas" />
+      <fraction n="0.01774549509" ref="IsobutaneGas" />
+   </material>
+
+   <material name="XenonNeon5%Isobutane1bar" state="gas">
+      <D unit="kg/m3" value="3.01977" />
+      <T unit="K" value="298.15" />
+      <fraction n="0.961177731" ref="Xenon50Neon50Gas" />
+      <fraction n="0.038822269" ref="IsobutaneGas" />
+   </material>
+
+   <!-- Mixtures at different pressures -->
+
+   <material name="Argon1%Isobutane1.2bar" state="gas">
+      <D unit="kg/m3" value="1.942584" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="Argon1%Isobutane1bar" />
+   </material>
+
+   <material name="Argon2%Isobutane1.2bar" state="gas">
+      <D unit="kg/m3" value="1.95138" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="Argon2%Isobutane1bar" />
+   </material>
+
+   <material name="Argon3%Isobutane1.2bar" state="gas">
+      <D unit="kg/m3" value="1.960176" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="Argon3%Isobutane1bar" />
+   </material>
+
+   <material name="Argon4%Isobutane1.2bar" state="gas">
+      <D unit="kg/m3" value="1.968972" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="Argon4%Isobutane1bar" />
+   </material>
+
+   <material name="Argon5%Isobutane1.2bar" state="gas">
+      <D unit="kg/m3" value="1.977768" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="Argon5%Isobutane1bar" />
+   </material>
+
+   <material name="Argon10%Isobutane1.2bar" state="gas">
+      <D unit="kg/m3" value="2.02176" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="Argon10%Isobutane1bar" />
+   </material>
+
+   <material name="Argon1%Isobutane1.4bar" state="gas">
+      <D unit="kg/m3" value="2.266348" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="Argon1%Isobutane1bar" />
+   </material>
+
+   <material name="Argon2%Isobutane1.4bar" state="gas">
+      <D unit="kg/m3" value="2.27661" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="Argon2%Isobutane1bar" />
+   </material>
+
+   <material name="Argon3%Isobutane1.4bar" state="gas">
+      <D unit="kg/m3" value="2.286872" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="Argon3%Isobutane1bar" />
+   </material>
+
+   <material name="Argon4%Isobutane1.4bar" state="gas">
+      <D unit="kg/m3" value="2.297134" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="Argon4%Isobutane1bar" />
+   </material>
+
+   <material name="Argon5%Isobutane1.4bar" state="gas">
+      <D unit="kg/m3" value="2.307396" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="Argon5%Isobutane1bar" />
+   </material>
+
+   <material name="Argon10%Isobutane1.4bar" state="gas">
+      <D unit="kg/m3" value="2.35872" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="Argon10%Isobutane1bar" />
+   </material>
+
+   <material name="Argon1%Isobutane1.5bar" state="gas">
+      <D unit="kg/m3" value="2.42836" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="Argon1%Isobutane1bar" />
+   </material>
+
+   <material name="Argon2%Isobutane1.5bar" state="gas">
+      <D unit="kg/m3" value="2.43936" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="Argon2%Isobutane1bar" />
+   </material>
+
+   <material name="Argon3%Isobutane1.5bar" state="gas">
+      <D unit="kg/m3" value="2.45036" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="Argon3%Isobutane1bar" />
+   </material>
+
+   <material name="Argon4%Isobutane1.5bar" state="gas">
+      <D unit="kg/m3" value="2.46136" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="Argon4%Isobutane1bar" />
+   </material>
+
+   <material name="Argon5%Isobutane1.5bar" state="gas">
+      <D unit="kg/m3" value="2.47235" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="Argon5%Isobutane1bar" />
+   </material>
+
+   <material name="Argon10%Isobutane1.5bar" state="gas">
+      <D unit="kg/m3" value="2.52735" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="Argon10%Isobutane1bar" />
+   </material>
+
+   <material name="Argon1%Isobutane1.6bar" state="gas">
+      <D unit="kg/m3" value="2.590112" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="Argon1%Isobutane1bar" />
+   </material>
+
+   <material name="Argon2%Isobutane1.6bar" state="gas">
+      <D unit="kg/m3" value="2.60184" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="Argon2%Isobutane1bar" />
+   </material>
+
+   <material name="Argon3%Isobutane1.6bar" state="gas">
+      <D unit="kg/m3" value="2.613568" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="Argon3%Isobutane1bar" />
+   </material>
+
+   <material name="Argon4%Isobutane1.6bar" state="gas">
+      <D unit="kg/m3" value="2.625296" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="Argon4%Isobutane1bar" />
+   </material>
+
+   <material name="Argon5%Isobutane1.6bar" state="gas">
+      <D unit="kg/m3" value="2.637024" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="Argon5%Isobutane1bar" />
+   </material>
+
+   <material name="Argon10%Isobutane1.6bar" state="gas">
+      <D unit="kg/m3" value="2.69568" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="Argon10%Isobutane1bar" />
+   </material>
+
+   <material name="Argon1%Isobutane2.0bar" state="gas">
+      <D unit="kg/m3" value="3.23781" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="Argon1%Isobutane1bar" />
+   </material>
+
+   <material name="Argon2%Isobutane2.0bar" state="gas">
+      <D unit="kg/m3" value="3.25248" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="Argon2%Isobutane1bar" />
+   </material>
+
+   <material name="Argon3%Isobutane2.0bar" state="gas">
+      <D unit="kg/m3" value="3.26714" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="Argon3%Isobutane1bar" />
+   </material>
+
+   <material name="Argon4%Isobutane2.0bar" state="gas">
+      <D unit="kg/m3" value="3.28181" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="Argon4%Isobutane1bar" />
+   </material>
+
+   <material name="Argon5%Isobutane2.0bar" state="gas">
+      <D unit="kg/m3" value="3.29647" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="Argon5%Isobutane1bar" />
+   </material>
+
+   <material name="Argon10%Isobutane2.0bar" state="gas">
+      <D unit="kg/m3" value="3.36980" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="Argon10%Isobutane1bar" />
+   </material>
+
+   <material name="XenonNeon2.3%Isobutane1.05bar" state="gas">
+      <D unit="kg/m3" value="3.1908975" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="XenonNeon2.3%Isobutane1bar" />
+   </material>
+
+   <material name="XenonNeon2.3%Isobutane1.5bar" state="gas">
+      <D unit="kg/m3" value="4.55850" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="XenonNeon2.3%Isobutane1bar" />
+   </material>
+
+   <material name="XenonNeon2.3%Isobutane2.0bar" state="gas">
+      <D unit="kg/m3" value="6.07800" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="XenonNeon2.3%Isobutane1bar" />
+   </material>
+
+   <material name="XenonNeon5%Isobutane1.5bar" state="gas">
+      <D unit="kg/m3" value="4.52972" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="XenonNeon5%Isobutane1bar" />
+   </material>
+
+   <material name="XenonNeon5%Isobutane2.0bar" state="gas">
+      <D unit="kg/m3" value="6.03963" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="XenonNeon5%Isobutane1bar" />
+   </material>
+
+   <!-- From the common materials.xml of the restG4 examples (restv2) -->
+   <material name="NeonGas" state="gas">
+      <D unit="kg/m3" value="0.81404" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="Ne" />
+   </material>
+   <material name="NitrogenGas" state="gas">
+      <D unit="g/cm3" value="0.00125" />
+      <fraction n="1" ref="N" />
+   </material>
+   <material name="Neon1%Isobutane10bar" state="gas">
+      <D unit="kg/m3" value="8.2935" />
+      <T unit="K" value="298.15" />
+      <fraction n="0.971730" ref="NeonGas" />
+      <fraction n="0.028270" ref="IsobutaneGas" />
+   </material>
+   <material name="Xenon1%TMA10bar" state="gas">
+      <D unit="kg/m3" value="52.672" />
+      <T unit="K" value="298.15" />
+      <fraction n="0.995473" ref="XenonGas" />
+      <fraction n="0.004527" ref="TMAGas" />
+   </material>
+   <material name="Xenon30%Neon1.5bar" state="gas">
+      <D unit="kg/m3" value="5.92743" />
+      <T unit="K" value="298.15" />
+      <fraction n="0.938200" ref="XenonGas" />
+      <fraction n="0.061800" ref="NeonGas" />
+   </material>
+
+   <!-- From the LiquidO simulations (losimulations) -->
+   <material state="gas" name="GasMixture-XenonNeon2.3%Isobutane1.05Bar">
+      <D value="3.524116" unit="kg/m3" />
+      <fraction n="0.4885" ref="Xe" />
+      <fraction n="0.4885" ref="Ne" />
+      <fraction n="0.019012" ref="C" />
+      <fraction n="0.003988" ref="H" />
+   </material>
+   <material state="gas" name="GasMixture-Argon2%Isobutane1.4Bar">
+      <D value="2.319820104" unit="kg/m3" />
+      <fraction n="0.98" ref="Ar" />
+      <fraction n="0.016532" ref="C" />
+      <fraction n="0.003468" ref="H" />
+   </material>
+   <material state="gas" name="GasMixture-Xenon2%Isobutane1.4Bar">
+      <D value="7.496860518" unit="kg/m3" />
+      <fraction n="0.98" ref="Xe" />
+      <fraction n="0.016532" ref="C" />
+      <fraction n="0.003468" ref="H" />
+   </material>
+   <material state="gas" name="GasMixture-Neon2%Isobutane1.4Bar">
+      <D value="1.204745976" unit="kg/m3" />
+      <fraction n="0.98" ref="Ne" />
+      <fraction n="0.016532" ref="C" />
+      <fraction n="0.003468" ref="H" />
+   </material>
+   <material state="gas" name="GasMixture-Argon2%TMA1.4Bar">
+      <D value="19.57688401" unit="kg/m3" />
+      <fraction n="0.98" ref="Ar" />
+      <fraction n="0.012191" ref="C" />
+      <fraction n="0.003069" ref="H" />
+      <fraction n="0.004739" ref="N" />
+   </material>
+   <material state="gas" name="GasMixture-Xenon2%TMA1.4Bar">
+      <D value="24.75392442" unit="kg/m3" />
+      <fraction n="0.98" ref="Xe" />
+      <fraction n="0.012191" ref="C" />
+      <fraction n="0.003069" ref="H" />
+      <fraction n="0.004739" ref="N" />
+   </material>
+   <material state="gas" name="GasMixture-Neon2%TMA1.4Bar">
+      <D value="18.46180988" unit="kg/m3" />
+      <fraction n="0.98" ref="Ne" />
+      <fraction n="0.012191" ref="C" />
+      <fraction n="0.003069" ref="H" />
+      <fraction n="0.004739" ref="N" />
+   </material>
+</materials>

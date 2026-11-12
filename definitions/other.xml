@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<materials>
+   <!-- Vacuum -->
+   <material name="Vacuum" state="gas">
+      <T unit="K" value="293.13" />
+      <MEE unit="eV" value="85.7030667332999" />
+      <D unit="g/cm3" value="1.e-20" />
+      <fraction n="0.7" ref="G4_N" />
+      <fraction n="0.3" ref="G4_O" />
+   </material>
+   <!-- Plastic scintillator -->
+   <material name="BC408" state="solid">
+      <D unit="g/cm3" value="1.03" />
+      <fraction n="0.085000" ref="G4_H" />
+      <fraction n="0.915000" ref="G4_C" />
+   </material>
+
+   <material name="PVT" state="solid">
+      <D unit="g/cm3" value="1.03" />
+      <fraction n="0.085000" ref="G4_H" />
+      <fraction n="0.915000" ref="G4_C" />
+   </material>
+
+   <!-- 6LiI detector -->
+   <element name="6Li">
+      <fraction n="1.0000" ref="Li6" />
+   </element>
+   <material name="6LiI" state="solid">
+      <D unit="g/cm3" value="3.494" />
+      <fraction n="0.045113" ref="6Li" />
+      <fraction n="0.954887" ref="I" />
+   </material>
+
+   <material name="LUNG20_AIR80" state="solid">
+      <D unit="g/cm3" value="0.209" />
+      <fraction n="0.20" ref="G4_LUNG_ICRP" />
+      <fraction n="0.80" ref="G4_AIR" />
+   </material>
+
+   <!-- Borated HDPE 5% https://johncaunt.com/products/jcpe5/ -->
+   <material name="BoratedHDPE5pct" state="solid">
+      <D unit="g/cm3" value="1.04" />
+      <fraction n="0.05" ref="G4_B" />
+      <fraction n="0.95" ref="G4_POLYETHYLENE" />
+   </material>
+
+   <!-- I haven't found a supplier with specifications, this is a guess -->
+   <material name="BoratedHDPE1pct" state="solid">
+      <D unit="g/cm3" value="0.96" />
+      <fraction n="0.01" ref="G4_B" />
+      <fraction n="0.99" ref="G4_POLYETHYLENE" />
+   </material>
+
+   <!-- Scintillator with boron for neutron detection
+   https://eljentechnology.com/products/plastic-scintillators/ej-254 -->
+
+   <material name="EJ254-5pct" state="solid">
+      <D unit="g/cm3" value="1.026" />
+      <fraction n="0.084647652" ref="G4_H" />
+      <fraction n="0.865300985" ref="G4_C" />
+      <fraction n="0.050051363" ref="G4_B" />
+   </material>
+
+   <material name="EJ254-2.5pct" state="solid">
+      <D unit="g/cm3" value="1.023" />
+      <fraction n="0.084809873" ref="G4_H" />
+      <fraction n="0.890156445" ref="G4_C" />
+      <fraction n="0.025033682" ref="G4_B" />
+   </material>
+
+   <material name="EJ254-1pct" state="solid">
+      <D unit="g/cm3" value="1.021" />
+      <fraction n="0.084766095" ref="G4_H" />
+      <fraction n="0.905135339" ref="G4_C" />
+      <fraction n="0.010098567" ref="G4_B" />
+   </material>
+
+   <!-- Scintillator with boron for neutron detection
+   https://mirrotron.com/en/products/radiation-shielding 
+   Composition not 100% accurate but should be close enough
+   -->
+
+   <material name="mirrobor_B4C" state="solid">
+      <D unit="g/cm3" value="1.55" />
+      <fraction n="0.2080661841" ref="G4_C" />
+      <fraction n="0.7919338159" ref="G4_B" />
+   </material>
+
+   <material name="mirrobor_additives" state="solid">
+      <D unit="g/cm3" value="1.55" />
+      <fraction n="0.70" ref="G4_C" />
+      <fraction n="0.25" ref="G4_O" />
+      <fraction n="0.05" ref="G4_H" />
+   </material>
+
+   <material name="mirrobor" state="solid">
+      <D unit="g/cm3" value="1.55" />
+      <fraction n="0.8" ref="mirrobor_B4C" />
+      <fraction n="0.2" ref="mirrobor_additives" />
+   </material>
+
+   <!-- From the common materials.xml of the restG4 examples (restv2) -->
+   <material name="Acrylic" state="solid">
+      <D unit="g/cm3" value="1.18" />
+      <composite n="5" ref="C" />
+      <composite n="8" ref="H" />
+      <composite n="2" ref="O" />
+   </material>
+   <material name="HDPE" state="solid">
+      <D unit="g/cm3" value="0.958" />
+      <composite n="2" ref="C" />
+      <composite n="4" ref="H" />
+   </material>
+   <material name="Kapton" state="solid">
+      <MEE unit="eV" value="79.6" />
+      <D unit="g/cm3" value="1.42" />
+      <fraction n="0.026362" ref="H" />
+      <fraction n="0.691133" ref="C" />
+      <fraction n="0.073270" ref="N" />
+      <fraction n="0.209235" ref="O" />
+   </material>
+   <material name="Mylar" state="solid">
+      <D unit="g/cm3" value="1.39" />
+      <composite n="10" ref="C" />
+      <composite n="8" ref="H" />
+      <composite n="4" ref="O" />
+   </material>
+   <material name="RuO2" state="solid">
+      <D unit="g/cm3" value="6.97" />
+      <composite n="1" ref="Ru" />
+      <composite n="2" ref="O" />
+   </material>
+   <material name="Resistance" state="solid">
+      <D unit="g/cm3" value="3.1388" />
+      <fraction n="0.102763" ref="RuO2" />
+      <fraction n="0.897237" ref="G4_Al" />
+   </material>
+</materials>
