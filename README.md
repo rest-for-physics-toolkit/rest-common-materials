@@ -1,9 +1,9 @@
 # rest-common-materials
 
-The Geant4 materials shared by the projects of rest-for-physics-toolkit (AlphaCAMM, LiquidO...) for
-[restv2](https://github.com/rest-for-physics-toolkit/rest-framework), in a single file: the Geant4 NIST
-materials and those of `definitions` (other, LiquidO, gases), with the aliases of `aliases.json` (e.g.
-`Copper`, `Lead`, `StainlessSteel`).
+The Geant4 materials shared by the projects of
+[rest-for-physics-toolkit](https://github.com/rest-for-physics-toolkit/rest-framework) (AlphaCAMM,
+LiquidO...), in a single file: the Geant4 NIST materials and those of `definitions` (other, LiquidO, gases),
+with the aliases of `aliases.json` (e.g. `Copper`, `Lead`, `StainlessSteel`).
 
 Only the sources are in the repository. `materials.xml` is the asset of each release (a tag `v*`), so a
 project reads a fixed version of it by URL, as an entity of its GDML geometry:
@@ -14,10 +14,10 @@ project reads a fixed version of it by URL, as an entity of its GDML geometry:
 ]>
 ```
 
-restv2 downloads a URL once and keeps it in `$REST_HOME/.rest/download` (it works offline afterwards, e.g. in
-the nodes of a cluster).
+rest-for-physics-toolkit downloads a URL once and keeps it in `$REST_HOME/.rest/download` (it works offline
+afterwards, e.g. in the nodes of a cluster).
 
-Part of the shared resources of restv2 (topic `rest-common`): materials (this repository),
+Part of the shared resources of rest-for-physics-toolkit (topic `rest-common`): materials (this repository),
 [rest-common-transport](https://github.com/rest-for-physics-toolkit/rest-common-transport) (electron
 transport tables) and [rest-common-readouts](https://github.com/rest-for-physics-toolkit/rest-common-readouts)
 (detector readouts).
@@ -44,4 +44,5 @@ define them.
 ## Origin
 
 Based on [rest-for-physics/materials](https://github.com/rest-for-physics/materials) (definitions and
-`materials.py` by Luis Obis), with the materials of the restv2 examples and of the LiquidO simulations added.
+`materials.py` by Luis Obis), with the materials of the rest-framework examples and of the LiquidO simulations
+added.
