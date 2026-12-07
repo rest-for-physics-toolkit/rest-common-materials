@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PMMA (acrylic): light guides and the cladding of the fibres. Refractive index 1.49; the absorption
+     length is a typical value of a transparent acrylic in the visible, to be measured. -->
+<optical materials="G4_PLEXIGLASS G4_LUCITE Acrylic">
+   <!-- wavelengths (nm): 600 550 520 500 480 460 450 440 430 420 410 400 390 380 360 -->
+   <!-- refractive index -->
+   <matrix name="PMMA_RINDEX" coldim="2"
+           values="2.0664e-06 1.49 2.2543e-06 1.49 2.3843e-06 1.49 2.4797e-06 1.49 2.5830e-06 1.49
+                   2.6953e-06 1.49 2.7552e-06 1.49 2.8178e-06 1.49 2.8833e-06 1.49 2.9520e-06 1.49
+                   3.0240e-06 1.49 3.0996e-06 1.49 3.1791e-06 1.49 3.2627e-06 1.49 3.4440e-06 1.49"/>
+   <!-- absorption length (mm) -->
+   <matrix name="PMMA_ABSLENGTH" coldim="2"
+           values="2.0664e-06 4000 2.2543e-06 4000 2.3843e-06 4000 2.4797e-06 4000 2.5830e-06 4000
+                   2.6953e-06 4000 2.7552e-06 4000 2.8178e-06 4000 2.8833e-06 4000 2.9520e-06 4000
+                   3.0240e-06 4000 3.0996e-06 4000 3.1791e-06 4000 3.2627e-06 4000 3.4440e-06 4000"/>
+   <property name="RINDEX" ref="PMMA_RINDEX"/>
+   <property name="ABSLENGTH" ref="PMMA_ABSLENGTH"/>
+</optical>

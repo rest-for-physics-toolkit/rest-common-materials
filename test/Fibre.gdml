@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<!DOCTYPE gdml [
+<!ENTITY materials SYSTEM "../output/materials.xml">
+]>
+<!-- Test of the optical properties (test/run.sh): a Y11 fibre (PMMA cladding) through a box of the opaque
+     LiquidO scintillator (Fibre.yaml). The light is captured only if it is shifted by Y11: from outside,
+     the fibre does not trap it by total internal reflection. -->
+
+<gdml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="http://service-spi.web.cern.ch/service-spi/app/releases/GDML/schema/gdml.xsd">
+
+    <define>
+        <!-- mm: the fibre along z through the box (its ends on the faces of the box) -->
+        <constant name="cellSize" value="40"/>
+        <constant name="fibreRadius" value="0.5"/>
+        <constant name="coreRadius" value="0.49"/>
+    </define>
+
+    &materials;
+
+    <solids>
+        <box name="WorldSolid" x="2*cellSize" y="2*cellSize" z="2*cellSize" lunit="mm"/>
+        <box name="ScintillatorSolid" x="cellSize" y="cellSize" z="cellSize" lunit="mm"/>
+        <tube name="FibreSolid" rmax="fibreRadius" z="cellSize" deltaphi="360" aunit="deg" lunit="mm"/>
+        <tube name="CoreSolid" rmax="coreRadius" z="cellSize" deltaphi="360" aunit="deg" lunit="mm"/>
+    </solids>
+
+    <structure>
+        <volume name="CoreVolume">
+            <materialref ref="Y11"/>
+            <solidref ref="CoreSolid"/>
+        </volume>
+        <volume name="FibreVolume">
+            <materialref ref="G4_PLEXIGLASS"/>
+            <solidref ref="FibreSolid"/>
+            <physvol name="fibreCore">
+                <volumeref ref="CoreVolume"/>
+            </physvol>
+        </volume>
+        <volume name="ScintillatorVolume">
+            <materialref ref="LiquidScintillator-HC+10%Pb"/>
+            <solidref ref="ScintillatorSolid"/>
+            <physvol name="fibre">
+                <volumeref ref="FibreVolume"/>
+            </physvol>
+        </volume>
+        <!-- Without optical properties: a photon leaving the scintillator is absorbed -->
+        <volume name="World">
+            <materialref ref="Vacuum"/>
+            <solidref ref="WorldSolid"/>
+            <physvol name="scintillator">
+                <volumeref ref="ScintillatorVolume"/>
+            </physvol>
+        </volume>
+    </structure>
+
+    <setup name="Default" version="1.0">
+        <world ref="World"/>
+    </setup>
+
+</gdml>

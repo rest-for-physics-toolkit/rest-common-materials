@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Kuraray Y-11 wavelength shifting fibre, core (polystyrene, refractive index 1.59; the cladding is
+     PMMA.xml): absorption maximum 430 nm, emission maximum 476 nm, decay time 7 ns, attenuation length
+     3.5 m (Kuraray catalogue). Spectra read approximately from the catalogue; the absorption length
+     of the shifter (mm) is short in the blue and long in the green. -->
+<optical materials="Y11">
+   <!-- wavelengths (nm): 600 550 520 500 480 460 450 440 430 420 410 400 390 380 360 -->
+   <!-- refractive index -->
+   <matrix name="Y11_RINDEX" coldim="2"
+           values="2.0664e-06 1.59 2.2543e-06 1.59 2.3843e-06 1.59 2.4797e-06 1.59 2.5830e-06 1.59
+                   2.6953e-06 1.59 2.7552e-06 1.59 2.8178e-06 1.59 2.8833e-06 1.59 2.9520e-06 1.59
+                   3.0240e-06 1.59 3.0996e-06 1.59 3.1791e-06 1.59 3.2627e-06 1.59 3.4440e-06 1.59"/>
+   <!-- absorption length (mm) -->
+   <matrix name="Y11_ABSLENGTH" coldim="2"
+           values="2.0664e-06 3500 2.2543e-06 3500 2.3843e-06 3500 2.4797e-06 3500 2.5830e-06 3500
+                   2.6953e-06 3500 2.7552e-06 3500 2.8178e-06 3500 2.8833e-06 3500 2.9520e-06 3500
+                   3.0240e-06 3500 3.0996e-06 3500 3.1791e-06 3500 3.2627e-06 3500 3.4440e-06 3500"/>
+   <!-- absorption length of the wavelength shifter (mm) -->
+   <matrix name="Y11_WLSABSLENGTH" coldim="2"
+           values="2.0664e-06 10000 2.2543e-06 10000 2.3843e-06 10000 2.4797e-06 5000
+                   2.5830e-06 100 2.6953e-06 2 2.7552e-06 0.5 2.8178e-06 0.3 2.8833e-06 0.2
+                   2.9520e-06 0.25 3.0240e-06 0.4 3.0996e-06 0.6 3.1791e-06 1 3.2627e-06 1.5
+                   3.4440e-06 3"/>
+   <!-- re-emission spectrum (relative) -->
+   <matrix name="Y11_WLSCOMPONENT" coldim="2"
+           values="2.0664e-06 0.02 2.2543e-06 0.15 2.3843e-06 0.45 2.4797e-06 0.8 2.5830e-06 1
+                   2.6953e-06 0.5 2.7552e-06 0.15 2.8178e-06 0.02 2.8833e-06 0 2.9520e-06 0
+                   3.0240e-06 0 3.0996e-06 0 3.1791e-06 0 3.2627e-06 0 3.4440e-06 0"/>
+   <!-- re-emission decay time (ns) -->
+   <matrix name="Y11_WLSTIMECONSTANT" coldim="1" values="7"/>
+   <property name="RINDEX" ref="Y11_RINDEX"/>
+   <property name="ABSLENGTH" ref="Y11_ABSLENGTH"/>
+   <property name="WLSABSLENGTH" ref="Y11_WLSABSLENGTH"/>
+   <property name="WLSCOMPONENT" ref="Y11_WLSCOMPONENT"/>
+   <property name="WLSTIMECONSTANT" ref="Y11_WLSTIMECONSTANT"/>
+</optical>

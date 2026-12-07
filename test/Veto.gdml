@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<!DOCTYPE gdml [
+<!ENTITY materials SYSTEM "../output/materials.xml">
+]>
+<!-- Test of the optical properties (test/run.sh): a BC408 bar read through a PMMA light guide by the glass
+     window of a photomultiplier (Veto.yaml). The surroundings are a local air with a refractive index (a
+     photon reaching a material without RINDEX is absorbed). -->
+
+<gdml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="http://service-spi.web.cern.ch/service-spi/app/releases/GDML/schema/gdml.xsd">
+
+    <define>
+        <!-- mm -->
+        <constant name="barLength" value="300"/>
+        <constant name="barWidth" value="50"/>
+        <constant name="barThickness" value="20"/>
+        <constant name="guideLength" value="50"/>
+        <constant name="windowThickness" value="5"/>
+        <matrix name="OpticalAir_RINDEX" coldim="2" values="1.5e-06 1.0003 4.0e-06 1.0003"/>
+    </define>
+
+    &materials;
+
+    <materials>
+        <material name="OpticalAir" state="gas">
+            <property name="RINDEX" ref="OpticalAir_RINDEX"/>
+            <D value="1.205e-3" unit="g/cm3"/>
+            <fraction n="1" ref="G4_AIR"/>
+        </material>
+    </materials>
+
+    <solids>
+        <box name="WorldSolid" x="1000" y="1000" z="1000" lunit="mm"/>
+        <box name="BarSolid" x="barLength" y="barWidth" z="barThickness" lunit="mm"/>
+        <box name="GuideSolid" x="guideLength" y="barWidth" z="barThickness" lunit="mm"/>
+        <box name="WindowSolid" x="windowThickness" y="barWidth" z="barThickness" lunit="mm"/>
+    </solids>
+
+    <structure>
+        <volume name="BarVolume">
+            <materialref ref="BC408"/>
+            <solidref ref="BarSolid"/>
+        </volume>
+        <volume name="GuideVolume">
+            <materialref ref="G4_LUCITE"/>
+            <solidref ref="GuideSolid"/>
+        </volume>
+        <volume name="WindowVolume">
+            <materialref ref="G4_Pyrex_Glass"/>
+            <solidref ref="WindowSolid"/>
+        </volume>
+        <volume name="World">
+            <materialref ref="OpticalAir"/>
+            <solidref ref="WorldSolid"/>
+            <physvol name="bar">
+                <volumeref ref="BarVolume"/>
+            </physvol>
+            <!-- The light guide and the window on the +x end of the bar (optically coupled: no gap) -->
+            <physvol name="lightGuide">
+                <volumeref ref="GuideVolume"/>
+                <position name="guidePosition" unit="mm" x="(barLength+guideLength)/2" y="0" z="0"/>
+            </physvol>
+            <physvol name="pmt">
+                <volumeref ref="WindowVolume"/>
+                <position name="pmtPosition" unit="mm" x="barLength/2+guideLength+windowThickness/2" y="0"
+                          z="0"/>
+            </physvol>
+        </volume>
+    </structure>
+
+    <setup name="Default" version="1.0">
+        <world ref="World"/>
+    </setup>
+
+</gdml>

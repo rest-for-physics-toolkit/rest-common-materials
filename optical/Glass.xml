@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Borosilicate glass of the windows of the photomultipliers: refractive index 1.47; the absorption
+     length is long compared with a window of a few mm (the photocathode, behind it, is not simulated). -->
+<optical materials="G4_Pyrex_Glass">
+   <!-- wavelengths (nm): 600 550 520 500 480 460 450 440 430 420 410 400 390 380 360 -->
+   <!-- refractive index -->
+   <matrix name="Glass_RINDEX" coldim="2"
+           values="2.0664e-06 1.47 2.2543e-06 1.47 2.3843e-06 1.47 2.4797e-06 1.47 2.5830e-06 1.47
+                   2.6953e-06 1.47 2.7552e-06 1.47 2.8178e-06 1.47 2.8833e-06 1.47 2.9520e-06 1.47
+                   3.0240e-06 1.47 3.0996e-06 1.47 3.1791e-06 1.47 3.2627e-06 1.47 3.4440e-06 1.47"/>
+   <!-- absorption length (mm) -->
+   <matrix name="Glass_ABSLENGTH" coldim="2"
+           values="2.0664e-06 1000 2.2543e-06 1000 2.3843e-06 1000 2.4797e-06 1000 2.5830e-06 1000
+                   2.6953e-06 1000 2.7552e-06 1000 2.8178e-06 1000 2.8833e-06 1000 2.9520e-06 1000
+                   3.0240e-06 1000 3.0996e-06 1000 3.1791e-06 1000 3.2627e-06 1000 3.4440e-06 1000"/>
+   <property name="RINDEX" ref="Glass_RINDEX"/>
+   <property name="ABSLENGTH" ref="Glass_ABSLENGTH"/>
+</optical>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Opaque liquid scintillators of LiquidO (definitions/liquidO.xml, every Pb, Cd and B loading):
+     refractive index 1.48 (LAB), emission of PPO + bis-MSB (about 420 nm). The scattering length
+     (RAYLEIGH, a few mm: opaque) and the absorption length are placeholders, to be tuned to the data. -->
+<optical materials="LiquidScintillator-HC+*">
+   <!-- wavelengths (nm): 600 550 520 500 480 460 450 440 430 420 410 400 390 380 360 -->
+   <!-- refractive index -->
+   <matrix name="LiquidScintillatorHC_RINDEX" coldim="2"
+           values="2.0664e-06 1.48 2.2543e-06 1.48 2.3843e-06 1.48 2.4797e-06 1.48 2.5830e-06 1.48
+                   2.6953e-06 1.48 2.7552e-06 1.48 2.8178e-06 1.48 2.8833e-06 1.48 2.9520e-06 1.48
+                   3.0240e-06 1.48 3.0996e-06 1.48 3.1791e-06 1.48 3.2627e-06 1.48 3.4440e-06 1.48"/>
+   <!-- absorption length (mm) -->
+   <matrix name="LiquidScintillatorHC_ABSLENGTH" coldim="2"
+           values="2.0664e-06 5000 2.2543e-06 5000 2.3843e-06 5000 2.4797e-06 5000 2.5830e-06 5000
+                   2.6953e-06 5000 2.7552e-06 5000 2.8178e-06 5000 2.8833e-06 5000 2.9520e-06 5000
+                   3.0240e-06 5000 3.0996e-06 5000 3.1791e-06 5000 3.2627e-06 5000 3.4440e-06 5000"/>
+   <!-- scattering length (mm) -->
+   <matrix name="LiquidScintillatorHC_RAYLEIGH" coldim="2"
+           values="2.0664e-06 5 2.2543e-06 5 2.3843e-06 5 2.4797e-06 5 2.5830e-06 5 2.6953e-06 5
+                   2.7552e-06 5 2.8178e-06 5 2.8833e-06 5 2.9520e-06 5 3.0240e-06 5 3.0996e-06 5
+                   3.1791e-06 5 3.2627e-06 5 3.4440e-06 5"/>
+   <!-- emission spectrum (relative) -->
+   <matrix name="LiquidScintillatorHC_EMISSION" coldim="2"
+           values="2.0664e-06 0 2.2543e-06 0 2.3843e-06 0.01 2.4797e-06 0.03 2.5830e-06 0.1
+                   2.6953e-06 0.25 2.7552e-06 0.4 2.8178e-06 0.6 2.8833e-06 0.85 2.9520e-06 1
+                   3.0240e-06 0.8 3.0996e-06 0.5 3.1791e-06 0.25 3.2627e-06 0.05 3.4440e-06 0"/>
+   <property name="RINDEX" ref="LiquidScintillatorHC_RINDEX"/>
+   <property name="ABSLENGTH" ref="LiquidScintillatorHC_ABSLENGTH"/>
+   <property name="RAYLEIGH" ref="LiquidScintillatorHC_RAYLEIGH"/>
+   <property name="SCINTILLATIONCOMPONENT1" ref="LiquidScintillatorHC_EMISSION"/>
+</optical>

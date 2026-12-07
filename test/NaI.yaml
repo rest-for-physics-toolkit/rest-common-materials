@@ -1,0 +1,13 @@
+# Test of the optical properties (test/run.sh): collection of the light of a NaI(Tl) crystal by a
+# photomultiplier, "output/test/NaI.root:crystal".
+optics:
+  class: "TRestGeant4OpticsManager"
+  gdml: "NaI.gdml"
+  responseFile: "output/test/NaI.root"
+  seed: 1
+  scintillator:
+    volume: "crystal$"
+    readoutVolume: "pmt$"
+    points: 200
+    photons: 100 # per point
+    distanceBins: 5

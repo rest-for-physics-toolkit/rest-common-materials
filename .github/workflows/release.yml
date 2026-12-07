@@ -2,6 +2,10 @@
 # (kept as a workflow artifact, to check it) and attached to the release of each tag v* (e.g.
 # git tag v1.0 && git push origin v1.0). The projects read it with
 #   https://github.com/<owner>/rest-common-materials/releases/download/<tag>/materials.xml
+#
+# Before, test/run.sh checks its optical properties with ROOT and Geant4 (restG4Optics), in the image with
+# rest-for-physics-toolkit installed (published by rest-framework): ghcr.io/<owner>/rest:latest, or the image
+# of the repository variable REST_IMAGE (Settings, Secrets and variables, Actions, Variables).
 name: Materials
 
 on:
@@ -13,10 +17,29 @@ on:
 
 permissions:
   contents: write
+  packages: read
 
 jobs:
+  test:
+    name: Optical properties
+    runs-on: ubuntu-latest
+    container:
+      image: ${{ vars.REST_IMAGE || format('ghcr.io/{0}/rest:latest', github.repository_owner) }}
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test
+        run: test/run.sh
+
   materials:
     name: Materials
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

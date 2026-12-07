@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<!DOCTYPE gdml [
+<!ENTITY materials SYSTEM "../output/materials.xml">
+]>
+<!-- Test of the optical properties (test/run.sh): a 3 x 3 inch NaI(Tl) crystal read by the glass window of a
+     photomultiplier on one face (NaI.yaml), in a local air with a refractive index. -->
+
+<gdml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="http://service-spi.web.cern.ch/service-spi/app/releases/GDML/schema/gdml.xsd">
+
+    <define>
+        <!-- mm -->
+        <constant name="crystalRadius" value="38.1"/>
+        <constant name="crystalLength" value="76.2"/>
+        <constant name="windowThickness" value="5"/>
+        <matrix name="OpticalAir_RINDEX" coldim="2" values="1.5e-06 1.0003 4.0e-06 1.0003"/>
+    </define>
+
+    &materials;
+
+    <materials>
+        <material name="OpticalAir" state="gas">
+            <property name="RINDEX" ref="OpticalAir_RINDEX"/>
+            <D value="1.205e-3" unit="g/cm3"/>
+            <fraction n="1" ref="G4_AIR"/>
+        </material>
+    </materials>
+
+    <solids>
+        <box name="WorldSolid" x="300" y="300" z="300" lunit="mm"/>
+        <tube name="CrystalSolid" rmax="crystalRadius" z="crystalLength" deltaphi="360" aunit="deg"
+              lunit="mm"/>
+        <tube name="WindowSolid" rmax="crystalRadius" z="windowThickness" deltaphi="360" aunit="deg"
+              lunit="mm"/>
+    </solids>
+
+    <structure>
+        <volume name="CrystalVolume">
+            <materialref ref="G4_SODIUM_IODIDE"/>
+            <solidref ref="CrystalSolid"/>
+        </volume>
+        <volume name="WindowVolume">
+            <materialref ref="G4_Pyrex_Glass"/>
+            <solidref ref="WindowSolid"/>
+        </volume>
+        <volume name="World">
+            <materialref ref="OpticalAir"/>
+            <solidref ref="WorldSolid"/>
+            <physvol name="crystal">
+                <volumeref ref="CrystalVolume"/>
+            </physvol>
+            <physvol name="pmt">
+                <volumeref ref="WindowVolume"/>
+                <position name="pmtPosition" unit="mm" x="0" y="0" z="(crystalLength+windowThickness)/2"/>
+            </physvol>
+        </volume>
+    </structure>
+
+    <setup name="Default" version="1.0">
+        <world ref="World"/>
+    </setup>
+
+</gdml>

@@ -1,0 +1,12 @@
+# Test of the optical properties (test/run.sh): capture of the light of the opaque LiquidO scintillator by a
+# Y11 fibre, "output/test/Fibre.root:fibre".
+optics:
+  class: "TRestGeant4OpticsManager"
+  gdml: "Fibre.gdml"
+  responseFile: "output/test/Fibre.root"
+  seed: 1
+  fibre:
+    volume: "fibre$"
+    maxDistance: 5 mm
+    nodes: 3
+    photons: 2000 # per node

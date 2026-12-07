@@ -1,0 +1,13 @@
+# Test of the optical properties (test/run.sh): collection of the light of a BC408 bar by a photomultiplier
+# through a PMMA light guide, "output/test/Veto.root:bar".
+optics:
+  class: "TRestGeant4OpticsManager"
+  gdml: "Veto.gdml"
+  responseFile: "output/test/Veto.root"
+  seed: 1
+  scintillator:
+    volume: "bar$"
+    readoutVolume: "pmt$"
+    points: 200
+    photons: 100 # per point
+    distanceBins: 5

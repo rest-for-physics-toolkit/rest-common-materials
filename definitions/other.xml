@@ -21,6 +21,13 @@
       <fraction n="0.915000" ref="G4_C" />
    </material>
 
+   <!-- Wavelength shifting fibre core (Kuraray Y-11: polystyrene with the shifter; optical/Y11.xml) -->
+   <material name="Y11" state="solid">
+      <D unit="g/cm3" value="1.05" />
+      <fraction n="0.922577" ref="G4_C" />
+      <fraction n="0.077423" ref="G4_H" />
+   </material>
+
    <!-- 6LiI detector -->
    <element name="6Li">
       <fraction n="1.0000" ref="Li6" />
