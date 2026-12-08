@@ -23,8 +23,8 @@ afterwards, e.g. in the nodes of a cluster).
 
 Part of the shared resources of rest-for-physics-toolkit (topic `rest-common`): materials (this repository),
 [rest-common-transport](https://github.com/rest-for-physics-toolkit/rest-common-transport) (electron
-transport tables) and [rest-common-readouts](https://github.com/rest-for-physics-toolkit/rest-common-readouts)
-(detector readouts).
+transport tables) and [rest-common-data](https://github.com/rest-for-physics-toolkit/rest-common-data)
+(test data and readouts).
 
 ## Generation
 
