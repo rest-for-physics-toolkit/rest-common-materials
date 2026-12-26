@@ -322,6 +322,25 @@
       <fraction n="0.971730" ref="NeonGas" />
       <fraction n="0.028270" ref="IsobutaneGas" />
    </material>
+
+   <!-- TREX-DM: Ne + 2% isobutane (molar), ideal gas at 298.15 K -->
+   <material name="Neon2%Isobutane1bar" state="gas">
+      <D unit="kg/m3" value="0.84465" />
+      <T unit="K" value="298.15" />
+      <fraction n="0.944483" ref="NeonGas" />
+      <fraction n="0.055517" ref="IsobutaneGas" />
+   </material>
+   <material name="Neon2%Isobutane1.1bar" state="gas">
+      <D unit="kg/m3" value="0.92912" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="Neon2%Isobutane1bar" />
+   </material>
+   <material name="Neon2%Isobutane2.0bar" state="gas">
+      <D unit="kg/m3" value="1.68930" />
+      <T unit="K" value="298.15" />
+      <fraction n="1" ref="Neon2%Isobutane1bar" />
+   </material>
+
    <material name="Xenon1%TMA10bar" state="gas">
       <D unit="kg/m3" value="52.672" />
       <T unit="K" value="298.15" />
